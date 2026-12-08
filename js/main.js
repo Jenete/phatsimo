@@ -1,1 +1,355 @@
+/* ==========================================================================
+   PHATSIMO DIGNIFIED FAREWELLS — INTERACTIVE LOGIC, i18n & COGNITIVE CARE
+   ========================================================================== */
 
+const TRANSLATIONS = {
+  en: {
+    heroEyebrow: "FSP 50826 • Underwritten by Rand Mutual Assurance",
+    heroTitle: "Honouring Every Life With Grace, Care & Dignity.",
+    heroDesc: "From family cover starting at R100 per person to graveside marquees, hearses, and family support across Hammanskraal, Mabopane, and Mamelodi.",
+    heroPrimaryCta: "See Funeral Plans",
+    heroSecondaryCta: "Find Nearest Office",
+    calmSummary: "Quick Guide: Use the language buttons above to read in Setswana, isiXhosa, or isiZulu. Click Calm Mode to reduce visual movement and keep layouts quiet while reading."
+  },
+  tn: {
+    heroEyebrow: "FSP 50826 • E tshegeditswe ke Rand Mutual Assurance",
+    heroTitle: "Re Tlotla Botshelo Bongwe le Bongwe ka Botho le Tlhokomelo.",
+    heroDesc: "Go simolola ka R100 ka motho a le mongwe go fitlha ka ditente tsa mabitla, dikoloi tsa phitlho, le kemonokeng ya lelapa kwa Hammanskraal, Mabopane le Mamelodi.",
+    heroPrimaryCta: "Bona Mefuta ya Phitlho",
+    heroSecondaryCta: "Bona Diofisi tsa Rona",
+    calmSummary: "Kaedi e Khutshwane: Dirisa dikgogo tsa puo kwa godimo go bala ka Setswana, isiXhosa, kgotsa isiZulu. Tobetsa Calm Mode go fokotsa motsamao le modumo wa matlho."
+  },
+  xh: {
+    heroEyebrow: "FSP 50826 • Ixhaswe yi-Rand Mutual Assurance",
+    heroTitle: "Ukuhlonipha Bonke Ubomi Ngembeko, Inkathalo Nesidima.",
+    heroDesc: "Ukusuka ku-R100 ngomntu ngamnye ukuya kwii-marquee zasengcwabeni, iimoto zomngcwabo, nenkxaso yosapho e-Hammanskraal, eMabopane naseMamelodi.",
+    heroPrimaryCta: "Jonga Izicwangciso",
+    heroSecondaryCta: "Fumana I-Ofisi Ekufutshane",
+    calmSummary: "Isikhokelo Esifutshane: Sebenzisa amaqhosha olwimi ngentla ukufunda ngesiTswana, ngesiXhosa, okanye ngesiZulu. Cofa i-Calm Mode ukunciphisa intshukumo nokuxakeka kwamehlo."
+  },
+  zu: {
+    heroEyebrow: "FSP 50826 • Ixhasiwe yi-Rand Mutual Assurance",
+    heroTitle: "Ukuhlonipha Zonke Izimpilo Ngesithunzi, Ukunakekela Nenhlanhla.",
+    heroDesc: "Kusukela ku-R100 umuntu ngamnye kuya ematendeni amathuna, izimoto zomngcwabo, nokwesekwa komndeni eHammanskraal, eMabopane naseMamelodi.",
+    heroPrimaryCta: "Buka Izinhlelo Zomngcwabo",
+    heroSecondaryCta: "Thola Ihhovisi Eliseduze",
+    calmSummary: "Isiqondiso Esifushane: Sebenzisa izinkinobho zolimi ngenhla ukufunda ngesiTswana, isiXhosa, noma isiZulu. Cindezela i-Calm Mode ukunciphisa ukunyakaza nokukhathala kwamehlo."
+  }
+};
+
+let activeLanguage = "en";
+
+function applyLanguage(lang) {
+  const selectedLang = TRANSLATIONS[lang] ? lang : "en";
+  activeLanguage = selectedLang;
+  const dict = TRANSLATIONS[selectedLang];
+  const textDict = window.PHATSIMO_TEXT_TRANSLATIONS?.[selectedLang] || {};
+
+  // Translate complete text nodes from their original English value so switching
+  // languages repeatedly never translates an already translated string.
+  document.documentElement.lang = selectedLang;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.closest("[data-i18n]")) continue;
+    if (!node.__phatsimoEnglish) node.__phatsimoEnglish = node.nodeValue;
+    const original = node.__phatsimoEnglish;
+    const trimmed = original.trim();
+    const translated = textDict[trimmed] || textDict[trimmed.toLowerCase()];
+    node.nodeValue = translated
+      ? original.replace(trimmed, translated)
+      : original;
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key]) {
+      if (!el.dataset.englishText) el.dataset.englishText = el.textContent;
+      el.textContent = selectedLang === "en" ? el.dataset.englishText : dict[key];
+    }
+  });
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.lang === selectedLang);
+  });
+  try {
+    localStorage.setItem("phatsimo_lang", selectedLang);
+  } catch (_) {}
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Mobile Navigation Toggle
+  const mobileToggle = document.getElementById("mobile-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (mobileToggle && navLinks) {
+    mobileToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+  }
+
+  // 2. Language Switcher
+  let savedLang = "en";
+  try {
+    savedLang = localStorage.getItem("phatsimo_lang") || "en";
+  } catch (_) {}
+  applyLanguage(savedLang);
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
+  // 3. Cognitive Load Controls: Calm Mode & Larger Text
+  const calmBtn = document.getElementById("toggle-calm");
+  const textBtn = document.getElementById("toggle-text");
+
+  if (calmBtn) {
+    calmBtn.addEventListener("click", () => {
+      const enabled = document.body.classList.toggle("calm-mode");
+      calmBtn.classList.toggle("active", enabled);
+      calmBtn.setAttribute("aria-pressed", String(enabled));
+    });
+  }
+
+  if (textBtn) {
+    textBtn.addEventListener("click", () => {
+      const enabled = document.body.classList.toggle("large-text");
+      textBtn.classList.toggle("active", enabled);
+      textBtn.setAttribute("aria-pressed", String(enabled));
+    });
+  }
+
+  // 4. Plan Casket Tier Switcher (Flatlid vs Dutch Casket)
+  const planSwitchers = document.querySelectorAll("[data-plan-switcher]");
+  planSwitchers.forEach((switcher) => {
+    const buttons = switcher.querySelectorAll("button");
+    const card = switcher.closest(".plan-card");
+    const priceEl = card.querySelector("[data-price]");
+    const casketEl = card.querySelector("[data-casket]");
+    const carsEl = card.querySelector("[data-cars]");
+    const programmesEl = card.querySelector("[data-programmes]");
+    const airtimeEl = card.querySelector("[data-airtime]");
+    const noServiceEl = card.querySelector("[data-noservice]");
+    const graveboardEl = card.querySelector("[data-graveboard]");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const mode = btn.dataset.mode;
+        if (priceEl) priceEl.textContent = btn.dataset.price;
+        if (casketEl) casketEl.textContent = mode === "dutch" ? "Dutch Casket" : "Flatlid Coffin";
+        if (carsEl) carsEl.textContent = mode === "dutch" ? "Hearse + 2 Family Cars" : "Hearse + 1 Family Car";
+        if (programmesEl) programmesEl.textContent = mode === "dutch" ? "100 Colour Programmes" : "50 Black & White Programmes";
+        if (airtimeEl) airtimeEl.textContent = mode === "dutch" ? "R150 Airtime" : "R100 Airtime";
+        if (noServiceEl) noServiceEl.textContent = mode === "dutch" ? "No-service cash payout: R2 500.00" : "No-service cash payout: R1 500.00";
+        if (graveboardEl) {
+          graveboardEl.style.display = mode === "dutch" ? "flex" : "none";
+        }
+      });
+    });
+  });
+
+  // 5. All 14 Gallery Items from images.json
+  const galleryGrid = document.getElementById("gallery-grid");
+  const galleryItems = [
+    {
+      file: "images/mourners-seated-marquee.jpg",
+      title: "Mourners Seated Under Marquee",
+      alt: "Family and guests seated under a black-draped marquee, with white floral arrangements on stands.",
+      category: "ceremony",
+      label: "Ceremony"
+    },
+    {
+      file: "images/casket-lowering.jpg",
+      title: "Casket Lowering at Graveside",
+      alt: "Men in suits kneeling beside the lowering device as the casket, topped with flowers, is lowered.",
+      category: "ceremony",
+      label: "Ceremony"
+    },
+    {
+      file: "images/graveside-setup-01.jpg",
+      title: "Graveside Setup With Marquees",
+      alt: "Graveside venue dressed with black and gold marquees, artificial grass and a black carpet walkway.",
+      category: "venue-setup",
+      label: "Graveside Setup"
+    },
+    {
+      file: "images/graveside-setup-02.jpg",
+      title: "Graveside Setup, Second Angle",
+      alt: "Alternate view of the decorated graveside: marquees, seating, artificial grass and black carpet paths.",
+      category: "venue-setup",
+      label: "Graveside Setup"
+    },
+    {
+      file: "images/graveside-seating-red-carpet.jpg",
+      title: "Prepared Seating Area With Red Carpet",
+      alt: "Empty seating area under marquees beside the grave, with a red carpet and branded signage, ready for guests.",
+      category: "venue-setup",
+      label: "Graveside Setup"
+    },
+    {
+      file: "images/casket-in-hearse.jpg",
+      title: "White Casket in Hearse",
+      alt: "White casket inside the open hearse, with two staff members in suits standing beside it.",
+      category: "fleet",
+      label: "Fleet"
+    },
+    {
+      file: "images/pallbearers-carrying-casket.jpg",
+      title: "Pallbearers Carrying Casket",
+      alt: "Pallbearers carrying a white casket from the hearse through the gathered mourners.",
+      category: "ceremony",
+      label: "Ceremony"
+    },
+    {
+      file: "images/mourners-laying-flowers.jpg",
+      title: "Mourners Laying Flowers on Grave",
+      alt: "Mourners placing floral tributes on the grave after burial.",
+      category: "ceremony",
+      label: "Ceremony"
+    },
+    {
+      file: "images/branded-hummer-suv.jpg",
+      title: "Branded Hummer SUV",
+      alt: "Black Hummer SUV with the company logo on the side, parked at the cemetery.",
+      category: "fleet",
+      label: "Fleet"
+    },
+    {
+      file: "images/branded-mercedes-vans.jpg",
+      title: "Two Branded Mercedes Vans",
+      alt: "Two white Mercedes-Benz vans with company branding, parked side by side.",
+      category: "fleet",
+      label: "Fleet"
+    },
+    {
+      file: "images/mourners-walking-graveside.jpg",
+      title: "Mourners Walking at Graveside",
+      alt: "Two women in black holding hands as they walk on the artificial grass at the graveside, one carrying flowers.",
+      category: "ceremony",
+      label: "Ceremony"
+    },
+    {
+      file: "images/branded-umbrellas.jpg",
+      title: "Branded Umbrellas at Graveside",
+      alt: "Black umbrellas printed with the company logo and contact number, held over guests at the graveside.",
+      category: "branding",
+      label: "Hospitality & Shade"
+    },
+    {
+      file: "images/mourner-with-wreath.jpg",
+      title: "Mourner Holding White Wreath",
+      alt: "Woman in sunglasses holding a large white floral wreath at the graveside.",
+      category: "ceremony",
+      label: "Ceremony"
+    },
+    {
+      file: "images/mourner-carrying-flowers.jpg",
+      title: "Mourner Carrying Floral Arrangement",
+      alt: "Woman in black carrying a white floral arrangement along the artificial grass path.",
+      category: "ceremony",
+      label: "Ceremony"
+    }
+  ];
+
+  if (galleryGrid) {
+    const isPreview = galleryGrid.dataset.limit === "6";
+    const itemsToShow = isPreview ? galleryItems.slice(0, 6) : galleryItems;
+
+    const renderGallery = (filter = "all") => {
+      galleryGrid.innerHTML = "";
+      const filtered = filter === "all"
+        ? itemsToShow
+        : itemsToShow.filter((item) => item.category === filter);
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+        card.innerHTML = `
+          <img src="${item.file}" alt="${item.alt}" loading="lazy">
+          <div class="gallery-card-overlay">
+            <span class="gallery-tag">${item.label}</span>
+            <h4>${item.title}</h4>
+          </div>
+        `;
+        card.addEventListener("click", () => openLightbox(item));
+        galleryGrid.appendChild(card);
+      });
+      applyLanguage(activeLanguage);
+    };
+
+    renderGallery();
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGallery(btn.dataset.filter);
+      });
+    });
+  }
+
+  // 6. Lightbox Viewer
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxDesc = document.getElementById("lightbox-desc");
+  const lightboxClose = document.getElementById("lightbox-close");
+
+  function openLightbox(item) {
+    if (!lightbox) return;
+    const textDict = window.PHATSIMO_TEXT_TRANSLATIONS?.[activeLanguage] || {};
+    lightboxImg.src = item.file;
+    lightboxImg.alt = item.alt;
+    lightboxTitle.textContent = textDict[item.title] || textDict[item.title.toLowerCase()] || item.title;
+    lightboxDesc.textContent = item.alt;
+    lightbox.classList.add("open");
+  }
+
+  if (lightboxClose && lightbox) {
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+  }
+
+  // 7. Inquiry / Policy Join Form Handler
+  const inquiryForm = document.getElementById("inquiry-form");
+  if (inquiryForm) {
+    const params = new URLSearchParams(window.location.search);
+    const selectedPlan = params.get("plan");
+    const planSelect = document.getElementById("plan-select");
+    if (selectedPlan && planSelect) {
+      planSelect.value = selectedPlan;
+    }
+
+    inquiryForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const office = document.getElementById("office-select").value;
+      const branchNumbers = {
+        "Majaneng": "27817233050",
+        "Kopanong Mall": "27750524094",
+        "Mabopane": "27712900361",
+        "Mamelodi East": "27674537314"
+      };
+      const phone = branchNumbers[office];
+      if (!phone) return;
+
+      const name = document.getElementById("full-name").value.trim();
+      const customerPhone = document.getElementById("phone").value.trim();
+      const selectedPlan = planSelect?.value || "Not specified";
+      const details = document.getElementById("message").value.trim();
+      const message = [
+        "Phatsimo callback / cover request",
+        `Name: ${name}`,
+        `My phone / WhatsApp: ${customerPhone}`,
+        `Preferred branch: ${office}`,
+        `Interested plan / service: ${selectedPlan}`,
+        `Additional details: ${details || "None"}`
+      ].join("\n");
+
+      window.location.assign(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`);
+    });
+  }
+});
