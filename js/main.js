@@ -78,10 +78,9 @@ function applyLanguage(lang) {
 
 async function initBranchMap() {
   const mapElement = document.getElementById("branch-map");
-  const listElement = document.getElementById("branch-map-list");
   const statusElement = document.getElementById("branch-map-status");
   const fallbackElement = document.getElementById("branch-locations-fallback");
-  if (!mapElement || !listElement || !fallbackElement) return;
+  if (!mapElement || !fallbackElement) return;
 
   let branches;
   try {
@@ -94,23 +93,18 @@ async function initBranchMap() {
   // use the embedded copy there and the JSON data file when hosted normally.
   if (window.location.protocol !== "file:") {
     try {
-      const response = await fetch("branch-locations.json", { cache: "no-cache" });
+      const dataUrl = new URL("branch-locations.json", document.baseURI);
+      const response = await fetch(dataUrl, { cache: "no-cache" });
       if (response.ok) branches = await response.json();
     } catch (_) {}
   }
 
   const markers = new Map();
+  const controls = new Map();
   branches.forEach((branch, index) => {
-    const card = document.createElement("article");
-    card.className = "branch-map-card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = branch.name;
-    card.appendChild(heading);
-
-    const address = document.createElement("p");
-    address.textContent = branch.address;
-    card.appendChild(address);
+    const card = Array.from(document.querySelectorAll("[data-map-branch]"))
+      .find((element) => element.dataset.mapBranch === branch.id);
+    if (!card) return;
 
     const precision = document.createElement("p");
     precision.className = "branch-map-precision";
@@ -125,6 +119,7 @@ async function initBranchMap() {
     focusButton.className = "btn btn-outline";
     focusButton.textContent = "Show on map";
     focusButton.dataset.branchIndex = String(index);
+    focusButton.setAttribute("aria-label", `Show ${branch.name} on map`);
     actions.appendChild(focusButton);
 
     const directions = document.createElement("a");
@@ -135,32 +130,28 @@ async function initBranchMap() {
     directions.textContent = "Directions";
     actions.appendChild(directions);
     card.appendChild(actions);
-    listElement.appendChild(card);
-
-    focusButton.addEventListener("click", () => {
-      const marker = markers.get(index);
-      if (marker && window.branchMapInstance) {
-        window.branchMapInstance.setView([branch.lat, branch.lng], 15);
-        marker.openPopup();
-      }
-    });
+    controls.set(index, { button: focusButton, branch });
   });
 
   if (!window.L) {
-    listElement.querySelectorAll("button[data-branch-index]").forEach((button) => {
+    controls.forEach(({ button }) => {
       button.disabled = true;
       button.textContent = "Map unavailable";
     });
+    mapElement.textContent = "The interactive map could not load.";
     if (statusElement) statusElement.textContent = "The interactive map could not load. Use a branch’s Directions link to open it in Google Maps.";
     return;
   }
 
   const map = window.L.map(mapElement, { scrollWheelZoom: false });
   window.branchMapInstance = map;
-  window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  const baseMap = window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
     maxZoom: 19,
     attribution: 'Sources: <a href="https://www.esri.com/">Esri</a>, DeLorme, HERE, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), and TomTom'
   }).addTo(map);
+  baseMap.on("tileerror", () => {
+    if (statusElement) statusElement.textContent = "Map tiles are unavailable on this connection. Use a branch’s Directions link to open it in Google Maps.";
+  });
 
   const bounds = [];
   branches.forEach((branch, index) => {
@@ -188,7 +179,25 @@ async function initBranchMap() {
     markers.set(index, marker);
   });
 
+  controls.forEach(({ button, branch }, index) => {
+    button.addEventListener("click", () => {
+      const marker = markers.get(index);
+      if (marker && window.branchMapInstance) {
+        window.branchMapInstance.setView([branch.lat, branch.lng], 15);
+        marker.openPopup();
+        mapElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+
   map.fitBounds(bounds, { padding: [28, 28] });
+  const refreshMapSize = () => window.requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+  window.addEventListener("resize", refreshMapSize, { passive: true });
+  window.addEventListener("orientationchange", refreshMapSize, { passive: true });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(refreshMapSize).observe(mapElement);
+  }
+  refreshMapSize();
   if (statusElement) statusElement.textContent = "Map tiles © Esri and its data providers. Approximate locations are identified above.";
 }
 
@@ -215,27 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
 
-  // 3. Cognitive Load Controls: Calm Mode & Larger Text
-  const calmBtn = document.getElementById("toggle-calm");
-  const textBtn = document.getElementById("toggle-text");
-
-  if (calmBtn) {
-    calmBtn.addEventListener("click", () => {
-      const enabled = document.body.classList.toggle("calm-mode");
-      calmBtn.classList.toggle("active", enabled);
-      calmBtn.setAttribute("aria-pressed", String(enabled));
-    });
-  }
-
-  if (textBtn) {
-    textBtn.addEventListener("click", () => {
-      const enabled = document.body.classList.toggle("large-text");
-      textBtn.classList.toggle("active", enabled);
-      textBtn.setAttribute("aria-pressed", String(enabled));
-    });
-  }
-
-  // 4. Plan Casket Tier Switcher (Flatlid vs Dutch Casket)
+  // 3. Plan Casket Tier Switcher (Flatlid vs Dutch Casket)
   const planSwitchers = document.querySelectorAll("[data-plan-switcher]");
   planSwitchers.forEach((switcher) => {
     const buttons = switcher.querySelectorAll("button");
