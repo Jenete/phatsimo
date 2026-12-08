@@ -1,0 +1,239 @@
+{
+  "images": [
+    {
+      "id": 1,
+      "file": "images/mourners-seated-marquee.jpg",
+      "title": "Mourners seated under marquee",
+      "alt": "Family and guests seated under a black-draped marquee, with white floral arrangements on stands.",
+      "category": "ceremony",
+      "tags": [
+        "mourners",
+        "marquee",
+        "flowers",
+        "seating"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "476441449_539026022522584_5342857163863619493_n.jpg"
+    },
+    {
+      "id": 2,
+      "file": "images/casket-lowering.jpg",
+      "title": "Casket lowering at graveside",
+      "alt": "Men in suits kneeling beside the lowering device as the casket, topped with flowers, is lowered.",
+      "category": "ceremony",
+      "tags": [
+        "casket",
+        "lowering device",
+        "graveside",
+        "pallbearers"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "cascate_going_down476229329_539026015855918_4742982273307078416_n.jpg"
+    },
+    {
+      "id": 3,
+      "file": "images/graveside-setup-01.jpg",
+      "title": "Graveside setup with marquees",
+      "alt": "Graveside venue dressed with black and gold marquees, artificial grass and a black carpet walkway.",
+      "category": "venue-setup",
+      "tags": [
+        "marquee",
+        "artificial grass",
+        "carpet",
+        "decor"
+      ],
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1200,
+      "originalFile": "decorated_funeral_venue475782773_532951609796692_4827303523316851052_n.jpg"
+    },
+    {
+      "id": 4,
+      "file": "images/graveside-setup-02.jpg",
+      "title": "Graveside setup, second angle",
+      "alt": "Alternate view of the decorated graveside: marquees, seating, artificial grass and black carpet paths.",
+      "category": "venue-setup",
+      "tags": [
+        "marquee",
+        "artificial grass",
+        "carpet",
+        "decor"
+      ],
+      "orientation": "landscape",
+      "width": 1600,
+      "height": 1200,
+      "originalFile": "decorated_funeral_venue475844924_532951606463359_8501216529032339378_n.jpg"
+    },
+    {
+      "id": 5,
+      "file": "images/graveside-seating-red-carpet.jpg",
+      "title": "Prepared seating area with red carpet",
+      "alt": "Empty seating area under marquees beside the grave, with a red carpet and branded signage, ready for guests.",
+      "category": "venue-setup",
+      "tags": [
+        "seating",
+        "red carpet",
+        "marquee",
+        "grave"
+      ],
+      "orientation": "square",
+      "width": 960,
+      "height": 960,
+      "originalFile": "empty_sitting_area_decorated476200325_537472856011234_1411711458035216769_n.jpg"
+    },
+    {
+      "id": 6,
+      "file": "images/casket-in-hearse.jpg",
+      "title": "White casket in hearse",
+      "alt": "White casket inside the open hearse, with two staff members in suits standing beside it.",
+      "category": "fleet",
+      "tags": [
+        "hearse",
+        "casket",
+        "staff"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "funeral_car_with_cascate476300498_539026119189241_1148736840751976431_n.jpg"
+    },
+    {
+      "id": 7,
+      "file": "images/pallbearers-carrying-casket.jpg",
+      "title": "Pallbearers carrying casket",
+      "alt": "Pallbearers carrying a white casket from the hearse through the gathered mourners.",
+      "category": "ceremony",
+      "tags": [
+        "pallbearers",
+        "casket",
+        "mourners",
+        "hearse"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "men_carrying_cascate476596828_539025782522608_6071884758443412218_n.jpg"
+    },
+    {
+      "id": 8,
+      "file": "images/mourners-laying-flowers.jpg",
+      "title": "Mourners laying flowers on grave",
+      "alt": "Mourners placing floral tributes on the grave after burial.",
+      "category": "ceremony",
+      "tags": [
+        "flowers",
+        "grave",
+        "mourners",
+        "tribute"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "placing_flowers_on_a_burial476410259_539026122522574_2611509933098119644_n.jpg"
+    },
+    {
+      "id": 9,
+      "file": "images/branded-hummer-suv.jpg",
+      "title": "Branded Hummer SUV",
+      "alt": "Black Hummer SUV with the company logo on the side, parked at the cemetery.",
+      "category": "fleet",
+      "tags": [
+        "vehicle",
+        "suv",
+        "logo",
+        "branding"
+      ],
+      "orientation": "landscape",
+      "width": 1280,
+      "height": 853,
+      "originalFile": "suv_with_logo474797457_530314256727094_2653650972506579512_n.jpg"
+    },
+    {
+      "id": 10,
+      "file": "images/branded-mercedes-vans.jpg",
+      "title": "Two branded Mercedes vans",
+      "alt": "Two white Mercedes-Benz vans with company branding, parked side by side.",
+      "category": "fleet",
+      "tags": [
+        "vehicle",
+        "mercedes",
+        "van",
+        "branding"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "two_mercedes_cars476365491_539026112522575_6507677703759687715_n.jpg"
+    },
+    {
+      "id": 11,
+      "file": "images/mourners-walking-graveside.jpg",
+      "title": "Mourners walking at graveside",
+      "alt": "Two women in black holding hands as they walk on the artificial grass at the graveside, one carrying flowers.",
+      "category": "ceremony",
+      "tags": [
+        "mourners",
+        "graveside",
+        "support",
+        "flowers"
+      ],
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "originalFile": "two_women_holding hands_walking476203499_539026095855910_8953923007176462578_n.jpg"
+    },
+    {
+      "id": 12,
+      "file": "images/branded-umbrellas.jpg",
+      "title": "Branded umbrellas at graveside",
+      "alt": "Black umbrellas printed with the company logo and contact number, held over guests at the graveside.",
+      "category": "branding",
+      "tags": [
+        "umbrella",
+        "logo",
+        "branding",
+        "graveside"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "umbrella_with_company_logo476754719_539026099189243_254552776254617614_n.jpg"
+    },
+    {
+      "id": 13,
+      "file": "images/mourner-with-wreath.jpg",
+      "title": "Mourner holding white wreath",
+      "alt": "Woman in sunglasses holding a large white floral wreath at the graveside.",
+      "category": "ceremony",
+      "tags": [
+        "mourner",
+        "wreath",
+        "flowers"
+      ],
+      "orientation": "landscape",
+      "width": 2048,
+      "height": 1365,
+      "originalFile": "women_with_flowers_2_21766765723_n.jpg"
+    },
+    {
+      "id": 14,
+      "file": "images/mourner-carrying-flowers.jpg",
+      "title": "Mourner carrying floral arrangement",
+      "alt": "Woman in black carrying a white floral arrangement along the artificial grass path.",
+      "category": "ceremony",
+      "tags": [
+        "mourner",
+        "flowers",
+        "walkway"
+      ],
+      "orientation": "portrait",
+      "width": 1365,
+      "height": 2048,
+      "originalFile": "women_with_flowers_476429940_539026019189251_5594295421766765723_n.jpg"
+    }
+  ]
+}
