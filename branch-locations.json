@@ -1,0 +1,38 @@
+[
+  {
+    "id": "majaneng",
+    "name": "Majaneng Office",
+    "address": "4589 Park Town Section, Majaneng, Hammanskraal",
+    "phone": "081 723 3050",
+    "lat": -25.355243,
+    "lng": 28.248421,
+    "precision": "Approximate reference point near Kekana Primary School; exact office pin not confirmed."
+  },
+  {
+    "id": "kopanong",
+    "name": "Kopanong Office",
+    "address": "No. 6 Kopanong Mall, Hammanskraal (Next to Nedbank)",
+    "phone": "075 052 4094",
+    "lat": -25.40923,
+    "lng": 28.28061,
+    "precision": "Kopanong Shopping Centre map point."
+  },
+  {
+    "id": "mabopane",
+    "name": "Mabopane Office",
+    "address": "571 Block X, Mabopane (Next to ko Kopeng)",
+    "phone": "071 290 0361 / 064 874 0125",
+    "lat": -25.509,
+    "lng": 28.064,
+    "precision": "Approximate Block X postal-area point; exact building pin not confirmed."
+  },
+  {
+    "id": "mamelodi-east",
+    "name": "Mamelodi East Office",
+    "address": "16785 Mamelodi East, 16 Section Sibalukhulu Road, corner Hinterland Avenue and Mahlangu Mahlanya Street",
+    "phone": "067 453 7314 / 071 875 0328",
+    "lat": -25.720949,
+    "lng": 28.380719,
+    "precision": "Approximate point at the stated street intersection."
+  }
+]

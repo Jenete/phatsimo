@@ -8,34 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <!-- Top Regulatory & Emergency Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-badges">
-        <span><strong>FSP No:</strong> 50826</span>
-        <span><strong>CK:</strong> 2014/109336/07</span>
-        <span>Underwritten by <strong>Rand Mutual Assurance</strong></span>
-      </div>
-      <div class="top-bar-contact">
-        <a href="tel:0817233050">Majaneng: 081 723 3050</a>
-        <a href="tel:0750524094">Kopanong: 075 052 4094</a>
-        <div class="utility-controls" aria-label="Language and reading comfort controls">
-        <div class="lang-group" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="tn">Setswana</button>
-          <button type="button" class="lang-btn" data-lang="xh">isiXhosa</button>
-          <button type="button" class="lang-btn" data-lang="zu">isiZulu</button>
-        </div>
-        <button type="button" class="a11y-btn" id="toggle-calm" aria-pressed="false">Calm Mode</button>
-        <button type="button" class="a11y-btn" id="toggle-text" aria-pressed="false">A+</button>
-      </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Main Header -->
   <header class="site-header">
     <div class="container nav-inner">
@@ -92,6 +69,30 @@
       <p>Visit any of our four offices to join a plan, collect your EasyPay card, or speak directly with an experienced funeral consultant.</p>
     </div>
   </section>
+
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-badges">
+        <span><strong>FSP No:</strong> 50826</span>
+        <span><strong>CK:</strong> 2014/109336/07</span>
+        <span>Underwritten by <strong>Rand Mutual Assurance</strong></span>
+      </div>
+      <div class="top-bar-contact">
+        <a href="tel:0817233050">Majaneng: 081 723 3050</a>
+        <a href="tel:0750524094">Kopanong: 075 052 4094</a>
+        <div class="utility-controls" aria-label="Language and reading comfort controls">
+        <div class="lang-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="tn">Setswana</button>
+          <button type="button" class="lang-btn" data-lang="xh">isiXhosa</button>
+          <button type="button" class="lang-btn" data-lang="zu">isiZulu</button>
+        </div>
+        <button type="button" class="a11y-btn" id="toggle-calm" aria-pressed="false">Calm Mode</button>
+        <button type="button" class="a11y-btn" id="toggle-text" aria-pressed="false">A+</button>
+      </div>
+      </div>
+    </div>
+  </div>
 
   <section class="section">
     <div class="container">
@@ -208,6 +209,25 @@
           </form>
         </div>
       </div>
+
+      <section class="branch-map-section" aria-labelledby="branch-map-heading">
+        <div class="section-header">
+          <span class="eyebrow">Find Us</span>
+          <h2 id="branch-map-heading">Our Branch Locations</h2>
+          <p>Select a branch to focus the map. Approximate pins are marked in their descriptions.</p>
+        </div>
+        <div id="branch-map" class="branch-map" role="region" aria-label="Map showing Phatsimo branch locations"></div>
+        <div id="branch-map-list" class="branch-map-list" aria-live="polite"></div>
+        <p id="branch-map-status" class="branch-map-status" role="status"></p>
+        <script type="application/json" id="branch-locations-fallback">
+          [
+            {"id":"majaneng","name":"Majaneng Office","address":"4589 Park Town Section, Majaneng, Hammanskraal","phone":"081 723 3050","lat":-25.355243,"lng":28.248421,"precision":"Approximate reference point near Kekana Primary School; exact office pin not confirmed."},
+            {"id":"kopanong","name":"Kopanong Office","address":"No. 6 Kopanong Mall, Hammanskraal (Next to Nedbank)","phone":"075 052 4094","lat":-25.40923,"lng":28.28061,"precision":"Kopanong Shopping Centre map point."},
+            {"id":"mabopane","name":"Mabopane Office","address":"571 Block X, Mabopane (Next to ko Kopeng)","phone":"071 290 0361 / 064 874 0125","lat":-25.509,"lng":28.064,"precision":"Approximate Block X postal-area point; exact building pin not confirmed."},
+            {"id":"mamelodi-east","name":"Mamelodi East Office","address":"16785 Mamelodi East, 16 Section Sibalukhulu Road, corner Hinterland Avenue and Mahlangu Mahlanya Street","phone":"067 453 7314 / 071 875 0328","lat":-25.720949,"lng":28.380719,"precision":"Approximate point at the stated street intersection."}
+          ]
+        </script>
+      </section>
     </div>
   </section>
 
@@ -277,11 +297,11 @@
       <img id="lightbox-img" src="" alt="">
       <div class="lightbox-caption">
         <strong id="lightbox-title"></strong>
-        <p id="lightbox-desc"></p>
       </div>
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="lang.js"></script>
   <script src="js/main.js"></script>
 </body>
