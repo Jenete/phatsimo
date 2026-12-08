@@ -76,6 +76,122 @@ function applyLanguage(lang) {
   } catch (_) {}
 }
 
+async function initBranchMap() {
+  const mapElement = document.getElementById("branch-map");
+  const listElement = document.getElementById("branch-map-list");
+  const statusElement = document.getElementById("branch-map-status");
+  const fallbackElement = document.getElementById("branch-locations-fallback");
+  if (!mapElement || !listElement || !fallbackElement) return;
+
+  let branches;
+  try {
+    branches = JSON.parse(fallbackElement.textContent);
+  } catch (_) {
+    return;
+  }
+
+  // Local file previews cannot fetch sibling JSON files in many browsers, so
+  // use the embedded copy there and the JSON data file when hosted normally.
+  if (window.location.protocol !== "file:") {
+    try {
+      const response = await fetch("branch-locations.json", { cache: "no-cache" });
+      if (response.ok) branches = await response.json();
+    } catch (_) {}
+  }
+
+  const markers = new Map();
+  branches.forEach((branch, index) => {
+    const card = document.createElement("article");
+    card.className = "branch-map-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = branch.name;
+    card.appendChild(heading);
+
+    const address = document.createElement("p");
+    address.textContent = branch.address;
+    card.appendChild(address);
+
+    const precision = document.createElement("p");
+    precision.className = "branch-map-precision";
+    precision.textContent = branch.precision;
+    card.appendChild(precision);
+
+    const actions = document.createElement("div");
+    actions.className = "branch-map-actions";
+
+    const focusButton = document.createElement("button");
+    focusButton.type = "button";
+    focusButton.className = "btn btn-outline";
+    focusButton.textContent = "Show on map";
+    focusButton.dataset.branchIndex = String(index);
+    actions.appendChild(focusButton);
+
+    const directions = document.createElement("a");
+    directions.className = "branch-map-directions";
+    directions.href = `https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`;
+    directions.target = "_blank";
+    directions.rel = "noopener noreferrer";
+    directions.textContent = "Directions";
+    actions.appendChild(directions);
+    card.appendChild(actions);
+    listElement.appendChild(card);
+
+    focusButton.addEventListener("click", () => {
+      const marker = markers.get(index);
+      if (marker && window.branchMapInstance) {
+        window.branchMapInstance.setView([branch.lat, branch.lng], 15);
+        marker.openPopup();
+      }
+    });
+  });
+
+  if (!window.L) {
+    listElement.querySelectorAll("button[data-branch-index]").forEach((button) => {
+      button.disabled = true;
+      button.textContent = "Map unavailable";
+    });
+    if (statusElement) statusElement.textContent = "The interactive map could not load. Use a branch’s Directions link to open it in Google Maps.";
+    return;
+  }
+
+  const map = window.L.map(mapElement, { scrollWheelZoom: false });
+  window.branchMapInstance = map;
+  window.L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+    maxZoom: 19,
+    attribution: 'Sources: <a href="https://www.esri.com/">Esri</a>, DeLorme, HERE, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri (Thailand), and TomTom'
+  }).addTo(map);
+
+  const bounds = [];
+  branches.forEach((branch, index) => {
+    const point = [branch.lat, branch.lng];
+    bounds.push(point);
+    const marker = window.L.circleMarker(point, {
+      radius: 9,
+      color: "#FFFFFF",
+      weight: 3,
+      fillColor: "#E85D22",
+      fillOpacity: 1
+    }).addTo(map);
+
+    const popup = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = branch.name;
+    popup.appendChild(title);
+    const address = document.createElement("p");
+    address.textContent = branch.address;
+    popup.appendChild(address);
+    const note = document.createElement("small");
+    note.textContent = branch.precision;
+    popup.appendChild(note);
+    marker.bindPopup(popup);
+    markers.set(index, marker);
+  });
+
+  map.fitBounds(bounds, { padding: [28, 28] });
+  if (statusElement) statusElement.textContent = "Map tiles © Esri and its data providers. Approximate locations are identified above.";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Mobile Navigation Toggle
   const mobileToggle = document.getElementById("mobile-toggle");
@@ -92,6 +208,8 @@ document.addEventListener("DOMContentLoaded", () => {
     savedLang = localStorage.getItem("phatsimo_lang") || "en";
   } catch (_) {}
   applyLanguage(savedLang);
+
+  void initBranchMap();
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
@@ -269,7 +387,6 @@ document.addEventListener("DOMContentLoaded", () => {
           <img src="${item.file}" alt="${item.alt}" loading="lazy">
           <div class="gallery-card-overlay">
             <span class="gallery-tag">${item.label}</span>
-            <h4>${item.title}</h4>
           </div>
         `;
         card.addEventListener("click", () => openLightbox(item));
@@ -294,7 +411,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
-  const lightboxDesc = document.getElementById("lightbox-desc");
   const lightboxClose = document.getElementById("lightbox-close");
 
   function openLightbox(item) {
@@ -303,7 +419,6 @@ document.addEventListener("DOMContentLoaded", () => {
     lightboxImg.src = item.file;
     lightboxImg.alt = item.alt;
     lightboxTitle.textContent = textDict[item.title] || textDict[item.title.toLowerCase()] || item.title;
-    lightboxDesc.textContent = item.alt;
     lightbox.classList.add("open");
   }
 
