@@ -823,12 +823,6 @@ h1, h2, h3, h4, .serif {
   font-size: 1rem;
 }
 
-.lightbox-caption p {
-  color: #B8BEC6;
-  font-size: 0.88rem;
-  margin-top: 4px;
-}
-
 .lightbox-close {
   position: absolute;
   top: -44px;
@@ -861,6 +855,81 @@ h1, h2, h3, h4, .serif {
 .branch-card h3 {
   font-size: 1.45rem;
   margin-bottom: 10px;
+}
+
+.branch-map-section {
+  margin-top: 56px;
+}
+
+.branch-map {
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #E8E6E2;
+  box-shadow: var(--shadow-sm);
+  z-index: 0;
+}
+
+.branch-map-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.branch-map-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.branch-map-card h3 {
+  margin-bottom: 6px;
+  font-size: 1.15rem;
+}
+
+.branch-map-card p {
+  margin: 0 0 8px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.branch-map-card .branch-map-precision {
+  font-size: 0.82rem;
+}
+
+.branch-map-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.branch-map-actions .btn {
+  min-height: 40px;
+  padding: 9px 16px;
+}
+
+.branch-map-directions {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.branch-map-status {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+.leaflet-popup-content p {
+  margin: 6px 0;
 }
 
 .branch-detail {
@@ -1054,8 +1123,13 @@ h1, h2, h3, h4, .serif {
   .plans-grid,
   .gallery-grid,
   .branches-grid,
+  .branch-map-list,
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .branch-map {
+    height: 360px;
   }
 
   .hero-content {
