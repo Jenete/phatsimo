@@ -73,6 +73,13 @@ function applyLanguage(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.lang === selectedLang);
   });
+  const lightboxTitle = document.getElementById("lightbox-title");
+  if (lightboxTitle?.dataset.englishTitle) {
+    const englishTitle = lightboxTitle.dataset.englishTitle;
+    lightboxTitle.textContent = selectedLang === "en"
+      ? englishTitle
+      : (textDict[englishTitle] || textDict[englishTitle.toLowerCase()] || englishTitle);
+  }
   try {
     localStorage.setItem("phatsimo_lang", selectedLang);
   } catch (_) {}
@@ -363,14 +370,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       file: "images/mourner-with-wreath.jpg",
-      title: "Mourner Holding White Wreath",
+      title: "Staff Member Holding White Wreath",
       alt: "Woman in sunglasses holding a large white floral wreath at the graveside.",
       category: "ceremony",
       label: "Ceremony"
     },
     {
       file: "images/mourner-carrying-flowers.jpg",
-      title: "Mourner Carrying Floral Arrangement",
+      title: "Staff Member Carrying Floral Arrangement",
       alt: "Woman in black carrying a white floral arrangement along the artificial grass path.",
       category: "ceremony",
       label: "Ceremony"
@@ -425,6 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const textDict = window.PHATSIMO_TEXT_TRANSLATIONS?.[activeLanguage] || {};
     lightboxImg.src = item.file;
     lightboxImg.alt = item.alt;
+    lightboxTitle.dataset.englishTitle = item.title;
     lightboxTitle.textContent = textDict[item.title] || textDict[item.title.toLowerCase()] || item.title;
     lightbox.classList.add("open");
   }

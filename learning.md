@@ -9,6 +9,7 @@
 - When a casket option changes, update its displayed amount, casket image, and associated descriptive benefits together. Preserve English source text on dynamic nodes so later language changes still work.
 - Apply shared image grading centrally so gallery, hero, plan, and lightbox photos receive the same treatment.
 - Keep the grade in one CSS custom property and apply it to every `<img>`; this makes future tone adjustments consistent across all image placements.
+- Gallery lightbox captions are titles, while image alt text remains separate. Translate visible title and category strings without replacing the accessible alt descriptions; verify people are identified accurately in the captions.
 - Keep casket images responsive within plan cards.
 - For every future repository change, update both `changelog.md` and `learning.md`.
 - After a UI change, refresh the local page before checking it; the browser can keep an older script or stylesheet loaded even though the files on disk have changed.

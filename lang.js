@@ -335,4 +335,56 @@ Object.assign(T.zu, {
   "Effective 1 September 2024 • Terms & Conditions Apply": "Kuqala mhla lu-1 kuSepthemba 2024 • Kusebenza imigomo nemibandela"
 });
 
+Object.assign(T.tn, {
+  "Ceremony": "Tirelo", "Graveside Setup": "Thulaganyo ya kwa lebitleng", "Fleet": "Dikoloi", "Hospitality & Shade": "Kamogelo le moriti",
+  "Mourners Seated Under Marquee": "Bafitlhi ba dutse ka fa tlase ga tente",
+  "Casket Lowering at Graveside": "Go folosiwa ga lekase kwa lebitleng",
+  "Graveside Setup With Marquees": "Thulaganyo ya kwa lebitleng ka ditente",
+  "Graveside Setup, Second Angle": "Thulaganyo ya kwa lebitleng, e bonwa ka fa go sele",
+  "Prepared Seating Area With Red Carpet": "Lefelo la ditulo le khapete e khibidu",
+  "White Casket in Hearse": "Lekase le lesweu mo koloing ya phitlho",
+  "Pallbearers Carrying Casket": "Barwadi ba rwele lekase",
+  "Mourners Laying Flowers on Grave": "Bafitlhi ba baya dithunya mo lebitleng",
+  "Branded Hummer SUV": "Koloi ya Hummer ya Phatsimo",
+  "Two Branded Mercedes Vans": "Dibene tse pedi tsa Mercedes tsa Phatsimo",
+  "Mourners Walking at Graveside": "Bafitlhi ba tsamaya kwa lebitleng",
+  "Branded Umbrellas at Graveside": "Disamporele tsa Phatsimo kwa lebitleng",
+  "Staff Member Holding White Wreath": "Modiri wa mosadi a tshwere dithunya tsa mokgabiso tse ditshweu",
+  "Staff Member Carrying Floral Arrangement": "Modiri wa mosadi a rwele dithulaganyo tsa dithunya"
+});
+Object.assign(T.xh, {
+  "Ceremony": "Umsitho", "Graveside Setup": "Amangcwaba neentente", "Fleet": "Izithuthi", "Hospitality & Shade": "Ukwamkela nomthunzi",
+  "Mourners Seated Under Marquee": "Abazili behleli phantsi kwentente",
+  "Casket Lowering at Graveside": "Ukuhliswa kwebhokisi engcwabeni",
+  "Graveside Setup With Marquees": "Ulungiselelo lwamangcwaba neentente",
+  "Graveside Setup, Second Angle": "Ulungiselelo lwamangcwaba, kwelinye icala",
+  "Prepared Seating Area With Red Carpet": "Indawo yokuhlala elungiselelwe ngekhaphethi ebomvu",
+  "White Casket in Hearse": "Ibhokisi emhlophe kwimoto yomngcwabo",
+  "Pallbearers Carrying Casket": "Abathwali bebhokisi beyisa ibhokisi",
+  "Mourners Laying Flowers on Grave": "Abazili bebeka iintyatyambo engcwabeni",
+  "Branded Hummer SUV": "I-SUV yakwaHummer enophawu lwePhatsimo",
+  "Two Branded Mercedes Vans": "Iiveni ezimbini zakwaMercedes ezinophawu lwePhatsimo",
+  "Mourners Walking at Graveside": "Abazili behamba emangcwabeni",
+  "Branded Umbrellas at Graveside": "Iiambrela ezinegama lePhatsimo emangcwabeni",
+  "Staff Member Holding White Wreath": "Umsebenzi obhinqileyo ophethe isithsaba seentyatyambo ezimhlophe",
+  "Staff Member Carrying Floral Arrangement": "Umsebenzi obhinqileyo ophethe iintyatyambo"
+});
+Object.assign(T.zu, {
+  "Ceremony": "Umcimbi", "Graveside Setup": "Amathuna namatende", "Fleet": "Izimoto", "Hospitality & Shade": "Ukwamukela nomthunzi",
+  "Mourners Seated Under Marquee": "Abazili Bahleli Ngaphansi Kwetende",
+  "Casket Lowering at Graveside": "Ukwehliselwa Kwebhokisi Emathuneni",
+  "Graveside Setup With Marquees": "Ukulungiswa Kwamathuna Ngamatende",
+  "Graveside Setup, Second Angle": "Ukulungiswa Kwamathuna, Elinye Ihlangothi",
+  "Prepared Seating Area With Red Carpet": "Indawo Yokuhlala Elungiswe Ngomata Obomvu",
+  "White Casket in Hearse": "Ibhokisi Elimhlophe Emotweni Yomngcwabo",
+  "Pallbearers Carrying Casket": "Abathwali Bebhokisi Bethwele Ibhokisi",
+  "Mourners Laying Flowers on Grave": "Abazili Bebeka Izimbali Ethuneni",
+  "Branded Hummer SUV": "I-Hummer Enophawu LwePhatsimo",
+  "Two Branded Mercedes Vans": "Amaveni Amabili akwaMercedes Anophawu LwePhatsimo",
+  "Mourners Walking at Graveside": "Abazili Abahamba Emathuneni",
+  "Branded Umbrellas at Graveside": "Izambulela ZakwaPhatsimo Emathuneni",
+  "Staff Member Holding White Wreath": "Umsebenzi wesifazane ophethe umqhele wezimbali ezimhlophe",
+  "Staff Member Carrying Floral Arrangement": "Umsebenzi wesifazane ophethe izimbali"
+});
+
 window.PHATSIMO_TEXT_TRANSLATIONS = T;

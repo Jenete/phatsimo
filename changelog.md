@@ -3,6 +3,7 @@
 ## 2026-12-10
 
 - Refined the shared warm image grade and applied it from one CSS setting to every displayed image, including hero, gallery, lightbox, and casket images.
+- Translated the gallery's 14 photo titles and category labels into Setswana, isiXhosa, and isiZulu; corrected the two women's captions to identify them as staff members, and made an open lightbox title update when the language changes.
 - Restricted automatic language switching to descriptions and gallery labels; control and action button wording remains unchanged.
 - Expanded Setswana, isiXhosa, and isiZulu coverage for page descriptions and plan inclusions. Dynamic casket descriptions now use the selected language.
 - Removed the Majaneng and Kopanong phone numbers from the header bars.
