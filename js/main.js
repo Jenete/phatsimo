@@ -51,7 +51,8 @@ function applyLanguage(lang) {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
-    if (node.parentElement?.closest("[data-i18n]")) continue;
+    if (node.parentElement?.closest("button, a, input, select, textarea, [data-i18n], .lang-group")) continue;
+    if (!node.parentElement?.closest("p, li, td, .plan-meta, .plan-members-box, .plan-joining, .split-caption, .gallery-tag, .footer-compliance")) continue;
     if (!node.__phatsimoEnglish) node.__phatsimoEnglish = node.nodeValue;
     const original = node.__phatsimoEnglish;
     const trimmed = original.trim();
@@ -62,6 +63,7 @@ function applyLanguage(lang) {
   }
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
+    if (el.matches("button, a") || !el.matches("p")) return;
     const key = el.dataset.i18n;
     if (dict[key]) {
       if (!el.dataset.englishText) el.dataset.englishText = el.textContent;
@@ -227,32 +229,48 @@ document.addEventListener("DOMContentLoaded", () => {
   // 3. Plan Casket Tier Switcher (Flatlid vs Dutch Casket)
   const planSwitchers = document.querySelectorAll("[data-plan-switcher]");
   planSwitchers.forEach((switcher) => {
-    const buttons = switcher.querySelectorAll("button");
+    const buttons = switcher.querySelectorAll("button[data-mode][data-price]");
     const card = switcher.closest(".plan-card");
-    const priceEl = card.querySelector("[data-price]");
+    const priceEl = card.querySelector("[data-price-display]");
     const casketEl = card.querySelector("[data-casket]");
     const carsEl = card.querySelector("[data-cars]");
     const programmesEl = card.querySelector("[data-programmes]");
     const airtimeEl = card.querySelector("[data-airtime]");
     const noServiceEl = card.querySelector("[data-noservice]");
     const graveboardEl = card.querySelector("[data-graveboard]");
+    const casketImage = card.querySelector("[data-casket-image]");
 
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
+    const setDescription = (element, englishText) => {
+      if (!element) return;
+      const textNode = document.createTextNode(englishText);
+      textNode.__phatsimoEnglish = englishText;
+      const translations = window.PHATSIMO_TEXT_TRANSLATIONS?.[activeLanguage] || {};
+      textNode.nodeValue = translations[englishText] || translations[englishText.toLowerCase()] || englishText;
+      element.replaceChildren(textNode);
+    };
+
+    switcher.addEventListener("click", (event) => {
+        const btn = event.target.closest("button[data-mode][data-price]");
+        if (!btn || !switcher.contains(btn)) return;
         buttons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
         const mode = btn.dataset.mode;
         if (priceEl) priceEl.textContent = btn.dataset.price;
-        if (casketEl) casketEl.textContent = mode === "dutch" ? "Dutch Casket" : "Flatlid Coffin";
-        if (carsEl) carsEl.textContent = mode === "dutch" ? "Hearse + 2 Family Cars" : "Hearse + 1 Family Car";
-        if (programmesEl) programmesEl.textContent = mode === "dutch" ? "100 Colour Programmes" : "50 Black & White Programmes";
-        if (airtimeEl) airtimeEl.textContent = mode === "dutch" ? "R150 Airtime" : "R100 Airtime";
-        if (noServiceEl) noServiceEl.textContent = mode === "dutch" ? "No-service cash payout: R2 500.00" : "No-service cash payout: R1 500.00";
+        setDescription(casketEl, mode === "dutch" ? "Dutch Casket" : "Flatlid Coffin");
+        if (casketImage) {
+          casketImage.src = mode === "dutch" ? "images/dutch-casket.png" : "images/flatlid-coffin.png";
+          casketImage.alt = mode === "dutch" ? "Dutch casket option" : "Flatlid coffin option";
+        }
+        setDescription(carsEl, mode === "dutch" ? "Hearse + 2 Family Cars" : "Hearse + 1 Family Car");
+        setDescription(programmesEl, mode === "dutch" ? "100 Colour Programmes" : "50 Black & White Programmes");
+        setDescription(airtimeEl, mode === "dutch" ? "R150 Airtime" : "R100 Airtime");
+        setDescription(noServiceEl, mode === "dutch"
+          ? "No-service cash payout: R2 500.00"
+          : "No-service cash payout: R1 500.00");
         if (graveboardEl) {
           graveboardEl.style.display = mode === "dutch" ? "flex" : "none";
         }
-      });
     });
   });
 

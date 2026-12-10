@@ -31,6 +31,9 @@
 
   --container-max: 1200px;
   --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Shared warm grade for every photograph and product image on the site. */
+  --image-grade: saturate(0.62) contrast(0.94) brightness(0.98) sepia(0.28);
 }
 
 *, *::before, *::after {
@@ -56,6 +59,8 @@ body {
 img {
   max-width: 100%;
   display: block;
+  /* One shared finish covers hero, cards, gallery thumbnails, lightbox, and caskets. */
+  filter: var(--image-grade) !important;
 }
 
 a {
@@ -528,6 +533,27 @@ h1, h2, h3, h4, .serif {
 .casket-toggle button.active {
   background: var(--color-dark);
   color: #FFFFFF;
+}
+
+.plan-casket-image {
+  margin: -2px 0 20px;
+  text-align: center;
+}
+
+.plan-casket-image img {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.plan-casket-image figcaption {
+  margin-top: 7px;
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
 }
 
 .plan-price-box {
